@@ -88,14 +88,14 @@ jobs:
           test -n "$nightly" || { echo "::error::the justfile named no fmt_toolchain"; exit 1; }
           echo "nightly=$nightly" >> "$GITHUB_OUTPUT"
 
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
           toolchain: ${{ steps.toolchain.outputs.channel }}
 
       # Unused here: rust-cache hashes every installed toolchain into its key,
       # and `ci.yml` installs this nightly, so without it the key below differs
       # from the entries it is meant to restore.
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
           toolchain: ${{ steps.toolchain.outputs.nightly }}
 
